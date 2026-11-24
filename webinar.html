@@ -316,8 +316,25 @@ webinar_ends: "2026-12-10T19:30:00-06:00"
 .nav__toggle svg{width:20px; height:20px;}
 </style>
 <link rel="stylesheet" href="/css/wellness.css">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '552281905544450');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=552281905544450&ev=PageView&noscript=1"
+/></noscript>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="nav">
@@ -586,6 +603,8 @@ webinar_ends: "2026-12-10T19:30:00-06:00"
         form.hidden = true;
         done.hidden = false;
         done.focus();
+        // Meta Pixel: count the signup as a Lead (no name, email or phone is sent to Meta).
+        if (window.fbq) fbq('track', 'Lead', { content_name: data.webinar });
       })
       .catch(function () {
         submit.disabled = false;
