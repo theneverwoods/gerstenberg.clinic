@@ -288,6 +288,8 @@ redirect_from:
   .j-card[hidden]{display:none;}
   .j-card__top{display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:.8rem; color:var(--ink-soft);}
   .j-card__tag{color:var(--gold); font-weight:600;}
+  .j-card__tags{display:flex; flex-wrap:wrap; align-items:center; gap:8px;}
+  .j-card__guide{font-size:.72rem; font-weight:600; color:var(--navy); background:var(--band-bg); padding:2px 9px; border-radius:20px;}
   .j-card__title{font-family:var(--font-display); font-size:1.2rem; font-weight:500; line-height:1.3; color:var(--navy);}
   .j-card__title a{text-decoration:none; color:inherit;}
   .j-card__title a:hover{color:var(--gold);}
@@ -397,6 +399,7 @@ redirect_from:
         <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
         <button class="filter" type="button" data-filter="longevity" aria-pressed="false">Longevity &amp; Wellness</button>
         <button class="filter" type="button" data-filter="nutrition" aria-pressed="false">Diet &amp; Nutrition</button>
+        <button class="filter" type="button" data-filter="guides" aria-pressed="false">Nutrition Guides</button>
         <button class="filter" type="button" data-filter="inflammation" aria-pressed="false">Detox &amp; Inflammation</button>
         <button class="filter" type="button" data-filter="heart" aria-pressed="false">Heart Health</button>
         <button class="filter" type="button" data-filter="pain" aria-pressed="false">Pain &amp; Joints</button>
@@ -424,6 +427,12 @@ redirect_from:
     <div class="container">
       <div class="j-list__head"><h2 id="all-h">More from the journal</h2><span class="j-list__count" id="j-count" aria-live="polite"></span></div>
       <div class="j-grid" id="j-grid">
+        <article class="j-card" data-cat="nutrition guides">
+          <div class="j-card__top"><span class="j-card__tags"><span class="j-card__tag">Diet & Nutrition</span><span class="j-card__guide">Nutrition Guide</span></span></div>
+          <h3 class="j-card__title"><a href="/journal/anti-candida-eating-guide/">Anti-Candida Eating Guide</a></h3>
+          <p class="j-card__dek">Starve the yeast, feed the gut: what to cut back on, what to swap in, foods to enjoy and daily habits for a 4 to 8 week plan.</p>
+          <p class="j-card__by">Dr. Gerstenberg &middot; Dec 1, 2026</p>
+        </article>
         <article class="j-card" data-cat="longevity">
           <div class="j-card__top"><span class="j-card__tag">Longevity & Wellness</span></div>
           <h3 class="j-card__title"><a href="/journal/healthy-aging/">Healthy Aging: Building a Foundation for a Longer, Stronger Life</a></h3>
@@ -565,7 +574,8 @@ redirect_from:
   var empty = document.getElementById('j-empty');
   function apply(cat){
     var shown = 0;
-    cards.forEach(function(c){ var on = cat === 'all' || c.dataset.cat === cat; c.hidden = !on; if(on) shown++; });
+    // data-cat can list more than one topic, separated by spaces (for example "nutrition guides").
+    cards.forEach(function(c){ var on = cat === 'all' || c.dataset.cat.split(' ').indexOf(cat) >= 0; c.hidden = !on; if(on) shown++; });
     if(feature){ feature.classList.toggle('is-faded', !(cat === 'all' || feature.dataset.cat === cat)); }
     count.textContent = shown + (shown === 1 ? ' article' : ' articles');
     empty.classList.toggle('is-visible', shown === 0);
